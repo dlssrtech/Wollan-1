@@ -15,6 +15,11 @@
     "zod": "latest"
   },
   "devDependencies": {
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": "20.x"
     "tsx": "latest",
     "typescript": "latest"
   },

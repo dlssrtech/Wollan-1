@@ -6,6 +6,9 @@ A clean-room implementation of the Wollan-style admin, driver, and merchant pane
 
 | Panel | URL | Email | Password |
 | --- | --- | --- | --- |
+| Admin | `http://localhost:8080/login` | `admin@wolan.com` | `12345678` |
+| Driver | `http://localhost:8080/driver-login` | `driver@wolan.test` | `12345678` |
+| Merchant | `http://localhost:8080/merchant-login` | `merchant@wolan.test` | `12345678` |
 | Admin | `http://localhost:5173/login` | `admin@wolan.com` | `12345678` |
 | Driver | `http://localhost:5173/driver-login` | `driver@wolan.test` | `12345678` |
 | Merchant | `http://localhost:5173/merchant-login` | `merchant@wolan.test` | `12345678` |
@@ -19,6 +22,7 @@ npm install
 npm run dev
 ```
 
+API base URL: `http://localhost:8080/api`. For hosted setup, see `DEPLOYMENT.md`.
 API base URL: `http://localhost:8080/api`.
 
 ## Included features
