@@ -14,6 +14,11 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 app.use((_req, _res, next) => { boot().then(() => next()).catch(next); });
+const app = express();
+const secret = process.env.JWT_SECRET || 'dev-secret';
+app.use(cors());
+app.use(express.json());
+app.use(express.static('public'));
 
 type Role = 'admin' | 'driver' | 'merchant';
 function tokenFor(user: { id: number; role: Role; email: string }) { return jwt.sign(user, secret, { expiresIn: '8h' }); }
@@ -54,3 +59,4 @@ app.get(['/login','/driver-login','/merchant-login'], (_req, res) => res.sendFil
 if (process.env.VERCEL !== '1') {
   boot().then(() => app.listen(Number(process.env.PORT || 8080), () => console.log('API listening')));
 }
+migrateAndSeed().then(() => app.listen(Number(process.env.PORT || 8080), () => console.log('API listening')));

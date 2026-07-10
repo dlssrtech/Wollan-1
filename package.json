@@ -20,6 +20,11 @@
   },
   "engines": {
     "node": "20.x"
+    "tsx": "latest",
+    "typescript": "latest"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "private": true,
   "name": "wollan-clone"
