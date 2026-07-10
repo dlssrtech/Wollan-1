@@ -6,14 +6,6 @@ import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { migrateAndSeed, pool } from './db.js';
 
-export const app = express();
-const secret = process.env.JWT_SECRET || 'dev-secret';
-let bootPromise: Promise<void> | undefined;
-
-app.use(cors());
-app.use(express.json());
-app.use(express.static('public'));
-app.use((_req, _res, next) => { boot().then(() => next()).catch(next); });
 const app = express();
 const secret = process.env.JWT_SECRET || 'dev-secret';
 app.use(cors());
@@ -23,7 +15,6 @@ app.use(express.static('public'));
 type Role = 'admin' | 'driver' | 'merchant';
 function tokenFor(user: { id: number; role: Role; email: string }) { return jwt.sign(user, secret, { expiresIn: '8h' }); }
 function auth(roles: Role[]) { return (req: any, res: any, next: any) => { try { const token = String(req.headers.authorization || '').replace('Bearer ', ''); const user = jwt.verify(token, secret) as any; if (!roles.includes(user.role)) return res.status(403).json({ error: 'Forbidden' }); req.user = user; next(); } catch { res.status(401).json({ error: 'Unauthorized' }); } }; }
-export function boot() { bootPromise ??= migrateAndSeed(); return bootPromise; }
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'Wollan Clone' }));
 app.post('/api/auth/login', async (req, res) => {
@@ -56,7 +47,4 @@ app.patch('/api/driver/orders/:id/status', auth(['driver']), async (req: any, re
 
 app.get(['/login','/driver-login','/merchant-login'], (_req, res) => res.sendFile(process.cwd() + '/public/index.html'));
 
-if (process.env.VERCEL !== '1') {
-  boot().then(() => app.listen(Number(process.env.PORT || 8080), () => console.log('API listening')));
-}
 migrateAndSeed().then(() => app.listen(Number(process.env.PORT || 8080), () => console.log('API listening')));
