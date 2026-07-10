@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wollan_clone
+      POSTGRES_USER: wollan
+      POSTGRES_PASSWORD: wollan
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro"]
+volumes:
+  pgdata:
